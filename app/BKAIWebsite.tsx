@@ -1,20 +1,80 @@
 'use client'
 
 import React, { useState } from 'react';
-import { 
-  ChevronRight, ChevronDown, Zap, Bot, FileText, Users, ArrowRight, 
+import {
+  ChevronRight, ChevronDown, Zap, Bot, FileText, Users, ArrowRight,
   Check, Globe, Mail, Phone, Menu, X, Play, Star, Quote,
   Linkedin, Twitter, Github, ExternalLink, Clock, Calendar,
   Building, Cpu, Workflow, MessageSquare, BarChart3, Shield,
-  Sparkles, Target, TrendingUp, Layers, Code, Database
+  Sparkles, Target, TrendingUp, Layers, Code, Database,
+  LucideIcon
 } from 'lucide-react';
+
+// ============================================
+// TYPES
+// ============================================
+
+type Lang = 'nl' | 'en';
+
+interface LanguageToggleProps {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+}
+
+interface NavigationProps {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  currentPage: string;
+  setCurrentPage: (page: string) => void;
+}
+
+interface SectionTitleProps {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+}
+
+interface ServiceCardProps {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  features?: string[];
+}
+
+interface CaseCardProps {
+  title: string;
+  client: string;
+  category: string;
+  image?: string;
+  results?: { value: string; label: string }[];
+}
+
+interface BlogCardProps {
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  category: string;
+}
+
+interface TestimonialCardProps {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+}
+
+interface LangProps {
+  lang: Lang;
+}
 
 // ============================================
 // COMPONENTS
 // ============================================
 
 // Language Toggle Component
-const LanguageToggle = ({ lang, setLang }) => (
+const LanguageToggle = ({ lang, setLang }: LanguageToggleProps) => (
   <button 
     onClick={() => setLang(lang === 'nl' ? 'en' : 'nl')}
     className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-white transition-colors"
@@ -25,7 +85,7 @@ const LanguageToggle = ({ lang, setLang }) => (
 );
 
 // Navigation Component
-const Navigation = ({ lang, setLang, currentPage, setCurrentPage }) => {
+const Navigation = ({ lang, setLang, currentPage, setCurrentPage }: NavigationProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   const navItems = {
@@ -114,7 +174,7 @@ const Navigation = ({ lang, setLang, currentPage, setCurrentPage }) => {
 };
 
 // Section Title Component
-const SectionTitle = ({ badge, title, subtitle, center = true }) => (
+const SectionTitle = ({ badge, title, subtitle, center = true }: SectionTitleProps) => (
   <div className={`mb-12 ${center ? 'text-center' : ''}`}>
     {badge && (
       <div className={`inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/30 text-violet-400 px-4 py-1.5 rounded-full text-sm mb-4`}>
@@ -130,7 +190,7 @@ const SectionTitle = ({ badge, title, subtitle, center = true }) => (
 );
 
 // Service Card Component
-const ServiceCard = ({ icon: Icon, title, description, features }) => (
+const ServiceCard = ({ icon: Icon, title, description, features }: ServiceCardProps) => (
   <div className="bg-gray-900/50 p-6 rounded-xl border border-gray-800 hover:border-violet-500/50 transition-all group hover:bg-gray-900/80">
     <div className="w-12 h-12 bg-violet-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-violet-500/20 transition-colors">
       <Icon className="text-violet-400" size={24} />
@@ -151,7 +211,7 @@ const ServiceCard = ({ icon: Icon, title, description, features }) => (
 );
 
 // Case Card Component
-const CaseCard = ({ title, client, category, image, results }) => (
+const CaseCard = ({ title, client, category, results }: CaseCardProps) => (
   <div className="group cursor-pointer">
     <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-violet-500/50 transition-all">
       {/* Image placeholder */}
@@ -180,7 +240,7 @@ const CaseCard = ({ title, client, category, image, results }) => (
 );
 
 // Blog Card Component
-const BlogCard = ({ title, excerpt, date, readTime, category }) => (
+const BlogCard = ({ title, excerpt, readTime, category }: BlogCardProps) => (
   <div className="group cursor-pointer">
     <div className="bg-gray-900/50 rounded-xl border border-gray-800 hover:border-violet-500/50 transition-all overflow-hidden">
       <div className="h-40 bg-gradient-to-br from-violet-900/20 to-fuchsia-900/20"></div>
@@ -198,7 +258,7 @@ const BlogCard = ({ title, excerpt, date, readTime, category }) => (
 );
 
 // Testimonial Card Component
-const TestimonialCard = ({ quote, author, role, company }) => (
+const TestimonialCard = ({ quote, author, role, company }: TestimonialCardProps) => (
   <div className="bg-gray-900/50 p-8 rounded-xl border border-gray-800">
     <Quote className="text-violet-500/30 mb-4" size={32} />
     <p className="text-gray-300 mb-6 leading-relaxed">{quote}</p>
@@ -213,7 +273,7 @@ const TestimonialCard = ({ quote, author, role, company }) => (
 );
 
 // Footer Component
-const Footer = ({ lang }) => {
+const Footer = ({ lang }: LangProps) => {
   const content = {
     nl: {
       tagline: 'AI & Automatisering voor het MKB',
@@ -328,7 +388,7 @@ const Footer = ({ lang }) => {
 // ============================================
 
 // HOME PAGE
-const HomePage = ({ lang }) => {
+const HomePage = ({ lang }: LangProps) => {
   const content = {
     nl: {
       badge: 'AI-Powered Business Solutions',
@@ -671,7 +731,7 @@ const HomePage = ({ lang }) => {
 };
 
 // SERVICES PAGE
-const ServicesPage = ({ lang }) => {
+const ServicesPage = ({ lang }: LangProps) => {
   const services = [
     {
       icon: Workflow,
@@ -813,7 +873,7 @@ const ServicesPage = ({ lang }) => {
 };
 
 // CASES PAGE
-const CasesPage = ({ lang }) => {
+const CasesPage = ({ lang }: LangProps) => {
   const cases = [
     {
       title: lang === 'nl' ? 'Geautomatiseerde Factuurverwerking' : 'Automated Invoice Processing',
@@ -922,7 +982,7 @@ const CasesPage = ({ lang }) => {
 };
 
 // BLOG PAGE
-const BlogPage = ({ lang }) => {
+const BlogPage = ({ lang }: LangProps) => {
   const posts = [
     {
       title: lang === 'nl' ? '5 Manieren om Factuurverwerking te Automatiseren' : '5 Ways to Automate Invoice Processing',
@@ -1005,7 +1065,7 @@ const BlogPage = ({ lang }) => {
 };
 
 // ABOUT PAGE
-const AboutPage = ({ lang }) => {
+const AboutPage = ({ lang }: LangProps) => {
   return (
     <div className="bg-gray-950 pt-24">
       <section className="py-16">
@@ -1082,7 +1142,7 @@ const AboutPage = ({ lang }) => {
 };
 
 // CONTACT PAGE
-const ContactPage = ({ lang }) => {
+const ContactPage = ({ lang }: LangProps) => {
   return (
     <div className="bg-gray-950 pt-24">
       <section className="py-16">
@@ -1214,7 +1274,7 @@ const ContactPage = ({ lang }) => {
 // ============================================
 
 export default function BKAIWebsite() {
-  const [lang, setLang] = useState('nl');
+  const [lang, setLang] = useState<Lang>('nl');
   const [currentPage, setCurrentPage] = useState('home');
 
   const renderPage = () => {
